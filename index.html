@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Slabs, Dec 6, 2026</title>
+  <meta name="description" content="A snapshot of seven slabbed comics in the catalog, as of December 6, 2026.">
+  <style>
+    :root {
+      --bg: #0a0a0b;
+      --elev: #141416;
+      --text: #f2efe8;
+      --muted: #9c9890;
+      --line: rgba(242, 239, 232, 0.12);
+      --gold: #c9a66b;
+      --ink: #16110a;
+      --focus: #e8d5a8;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    body {
+      margin: 0;
+      font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      padding: 2.75rem 1.25rem 5rem;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      margin: 0 0 0.65rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2.4rem, 6vw, 3.75rem);
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+    }
+
+    .date {
+      margin: 0.7rem 0 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .rule {
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), transparent 80%);
+      border: 0;
+      margin: 1.6rem 0 0;
+    }
+
+    .lede {
+      margin: 1.25rem 0 0;
+      color: var(--muted);
+      max-width: 36em;
+    }
+
+    .metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem 3rem;
+      margin: 2rem 0 0;
+    }
+
+    .metric .value {
+      font-variant-numeric: tabular-nums;
+      font-size: 2.05rem;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .metric .label {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 0.25rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem 1.1rem;
+      align-items: center;
+      margin: 2.75rem 0 0.4rem;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem 1rem;
+      margin: 2.4rem 0 0;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+      font-weight: 400;
+      font-size: 1.7rem;
+    }
+
+    #showing {
+      color: var(--muted);
+      font-size: 0.9rem;
+      min-height: 1.3em;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .chips button {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 0.35rem 0.85rem;
+      font: inherit;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .chips button span {
+      color: var(--muted);
+      padding-left: 0.3rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chips button[aria-pressed="true"] {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--ink);
+    }
+
+    .chips button[aria-pressed="true"] span { color: var(--ink); opacity: 0.75; }
+
+    .chips button:focus-visible,
+    select:focus-visible,
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .sort {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .sort select {
+      appearance: none;
+      background: var(--elev);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.4rem 2rem 0.4rem 0.7rem;
+      font: inherit;
+      font-size: 0.88rem;
+      color-scheme: dark;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='%239c9890' d='M1.2 1.2 6 6l4.8-4.8'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 0.65rem center;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.35rem;
+      margin-top: 1.15rem;
+    }
+
+    .card {
+      background: var(--elev);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .photo {
+      background: #000;
+      aspect-ratio: 3 / 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .body {
+      padding: 1.15rem 1.2rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+      font-weight: 400;
+      font-size: 1.45rem;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
+
+    .grade-line {
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.95rem;
+      margin: 0.2rem 0 0;
+    }
+
+    .props {
+      margin: 0;
+    }
+
+    .props div {
+      display: grid;
+      grid-template-columns: 6.4rem minmax(0, 1fr);
+      gap: 0.7rem;
+      padding: 0.5rem 0;
+      border-top: 1px solid var(--line);
+      font-size: 0.9rem;
+    }
+
+    .props dt {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .props dd {
+      margin: 0;
+    }
+
+    a {
+      color: var(--gold);
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
+    a:hover { color: var(--focus); }
+
+    details {
+      border-top: 1px solid var(--line);
+      padding-top: 0.7rem;
+    }
+
+    summary {
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 0.88rem;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+    summary::before { content: "▸ "; color: var(--gold); }
+    details[open] summary::before { content: "▾ "; }
+
+    .back-photo {
+      margin-top: 0.75rem;
+      background: #000;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .back-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 800px) {
+      .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">Catalog snapshot</p>
+      <h1>The Slabs</h1>
+      <p class="date">December 6, 2026</p>
+      <hr class="rule">
+      <p class="lede">A dated snapshot of the slabbed comics in the catalog.</p>
+      <div class="metrics">
+        <div class="metric">
+          <div class="value">7</div>
+          <div class="label">Slabs</div>
+        </div>
+        <div class="metric">
+          <div class="value">4</div>
+          <div class="label">CGC</div>
+        </div>
+        <div class="metric">
+          <div class="value">2</div>
+          <div class="label">CBCS</div>
+        </div>
+        <div class="metric">
+          <div class="value">1</div>
+          <div class="label">PSA</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="section-head">
+      <h2>The slabs</h2>
+      <div id="showing" aria-live="polite"></div>
+    </div>
+    <div class="toolbar">
+      <div class="chips" role="group" aria-label="Filter by grader">
+        <button type="button" data-filter="all" aria-pressed="true">All<span>7</span></button>
+        <button type="button" data-filter="CGC" aria-pressed="false">CGC<span>4</span></button>
+        <button type="button" data-filter="CBCS" aria-pressed="false">CBCS<span>2</span></button>
+        <button type="button" data-filter="PSA" aria-pressed="false">PSA<span>1</span></button>
+      </div>
+      <label class="sort">Sort
+        <select id="sort">
+          <option value="grade" selected>Grade</option>
+          <option value="title">Title</option>
+          <option value="cover">Cover date</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="cards" id="cards">
+      <article class="card" data-grader="CBCS" data-grade="9.8" data-title="Neil Gaiman's Teknophage" data-issue="1" data-cover="1995-08">
+        <div class="photo">
+          <img src="images/teknophage-1-front.jpg" alt="CBCS 9.8 slab of Neil Gaiman's Teknophage #1, front" width="904" height="1200">
+        </div>
+        <div class="body">
+          <div>
+            <h3>Neil Gaiman’s Teknophage #1</h3>
+            <p class="grade-line">CBCS 9.8</p>
+          </div>
+          <dl class="props">
+            <div><dt>Publisher</dt><dd>Tekno Comix</dd></div>
+            <div><dt>Cover date</dt><dd>August 1995</dd></div>
+            <div><dt>Grade</dt><dd>CBCS 9.8</dd></div>
+            <div><dt>Label</dt><dd>CBCS blue (universal)</dd></div>
+            <div><dt>Pages</dt><dd>White</dd></div>
+            <div><dt>Key notes</dt><dd>First issue; concept by Neil Gaiman. Story Rick Veitch, cover and art Bryan Talbot, art Angus McKie.</dd></div>
+            <div><dt>Cert</dt><dd><a href="https://www.cbcscomics.com/grading-notes/19-2AD1FA5-037" rel="noopener noreferrer" target="_blank">19-2AD1FA5-037</a></dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="card" data-grader="CBCS" data-grade="9.8" data-title="Prey For The Sinner" data-issue="1" data-cover="2020">
+        <div class="photo">
+          <img src="images/prey-1-front.jpg" alt="CBCS 9.8 Verified Signature slab of Prey For The Sinner #1, signed by Marat Mychaels, front" width="904" height="1200">
+        </div>
+        <div class="body">
+          <div>
+            <h3>Prey For The Sinner #1</h3>
+            <p class="grade-line">CBCS 9.8</p>
+          </div>
+          <dl class="props">
+            <div><dt>Variant</dt><dd>Remastered Edition, Artist Proof (AP5); Boo Koo Comix / Home Plate Sports Cards back cover</dd></div>
+            <div><dt>Publisher</dt><dd>Counterpoint Entertainment</dd></div>
+            <div><dt>Cover date</dt><dd>2020</dd></div>
+            <div><dt>Grade</dt><dd>CBCS 9.8</dd></div>
+            <div><dt>Label</dt><dd>CBCS Verified Signature (yellow)</dd></div>
+            <div><dt>Pages</dt><dd>White</dd></div>
+            <div><dt>Signed</dt><dd>Marat Mychaels — CBCS witnessed, signed 7/10/2021</dd></div>
+            <div><dt>Key notes</dt><dd>Label lists issue as #nn; cover says #1 Remastered Edition. Cover Sajad Shah; art Marat Mychaels, Adelso Corona and Doug Zolondek; story Marat Mychaels.</dd></div>
+            <div><dt>Cert</dt><dd><a href="https://www.cbcscomics.com/grading-notes/21-39DBBD2-100" rel="noopener noreferrer" target="_blank">21-39DBBD2-100</a></dd></div>
+          </dl>
+          <details>
+            <summary>Back of the slab</summary>
+            <div class="back-photo">
+              <img src="images/prey-1-back.jpg" alt="CBCS 9.8 slab of Prey For The Sinner #1, back" width="904" height="1200">
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="card" data-grader="CGC" data-grade="9.6" data-title="Transformers" data-issue="22" data-cover="1986-11">
+        <div class="photo">
+          <img src="images/transformers-22-front.jpg" alt="CGC 9.6 slab of Transformers #22, front" width="761" height="1200">
+        </div>
+        <div class="body">
+          <div>
+            <h3>Transformers #22</h3>
+            <p class="grade-line">CGC 9.6</p>
+          </div>
+          <dl class="props">
+            <div><dt>Publisher</dt><dd>Marvel</dd></div>
+            <div><dt>Cover date</dt><dd>November 1986</dd></div>
+            <div><dt>Grade</dt><dd>CGC 9.6</dd></div>
+            <div><dt>Label</dt><dd>CGC Universal (blue)</dd></div>
+            <div><dt>Pages</dt><dd>White</dd></div>
+            <div><dt>Key notes</dt><dd>1st app. of the Stunticons (Motormaster, Dragstrip, Dead End, Breakdown and Wildrider) who form Menasor. Marvel 25th Anniversary frame cover. Bob Budiansky story; Don Perlin, Ian Akin and Brian Garvey art.</dd></div>
+            <div><dt>Cert</dt><dd><a href="https://www.cgccomics.com/certlookup/0701778012/" rel="noopener noreferrer" target="_blank">0701778012</a></dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="card" data-grader="CGC" data-grade="9.4" data-title="Marvel Fanfare" data-issue="34" data-cover="1987-09">
+        <div class="photo">
+          <img src="images/fanfare-34-front.jpg" alt="CGC 9.4 Signature Series slab of Marvel Fanfare #34, signed by Mike Mignola, front" width="904" height="1200">
+        </div>
+        <div class="body">
+          <div>
+            <h3>Marvel Fanfare #34</h3>
+            <p class="grade-line">CGC 9.4</p>
+          </div>
+          <dl class="props">
+            <div><dt>Publisher</dt><dd>Marvel</dd></div>
+            <div><dt>Cover date</dt><dd>September 1987</dd></div>
+            <div><dt>Grade</dt><dd>CGC 9.4</dd></div>
+            <div><dt>Label</dt><dd>CGC Signature Series (yellow)</dd></div>
+            <div><dt>Pages</dt><dd>White</dd></div>
+            <div><dt>Signed</dt><dd>Mike Mignola — CGC witnessed, signed 3/4/17</dd></div>
+            <div><dt>Key notes</dt><dd>Warriors Three story by Alan Zelenetz; Charles Vess cover and art. Mignola signature (not an issue creator).</dd></div>
+            <div><dt>Cert</dt><dd><a href="https://www.cgccomics.com/certlookup/1508215008/" rel="noopener noreferrer" target="_blank">1508215008</a></dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="card" data-grader="CGC" data-grade="9.4" data-title="Solar, Man of the Atom" data-issue="7" data-cover="1992-03">
+        <div class="photo">
+          <img src="images/solar-7-front.jpg" alt="CGC 9.4 slab of Solar, Man of the Atom #7, front" width="900" height="1200">
+        </div>
+        <div class="body">
+          <div>
+            <h3>Solar, Man of the Atom #7</h3>
+            <p class="grade-line">CGC 9.4</p>
+          </div>
+          <dl class="props">
+            <div><dt>Publisher</dt><dd>Valiant</dd></div>
+            <div><dt>Cover date</dt><dd>March 1992</dd></div>
+            <div><dt>Grade</dt><dd>CGC 9.4</dd></div>
+            <div><dt>Label</dt><dd>CGC Universal (blue)</dd></div>
+            <div><dt>Pages</dt><dd>White</dd></div>
+            <div><dt>Key notes</dt><dd>8 page insert by Barry Windsor-Smith. Spider Aliens appearance. Solar vs. X-O Armor. Jim Shooter story; Don Perlin and Stan Drake art; Barry Windsor-Smith cover.</dd></div>
+            <div><dt>Cert</dt><dd><a href="https://www.cgccomics.com/certlookup/0261656010/" rel="noopener noreferrer" target="_blank">0261656010</a></dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="card" data-grader="PSA" data-grade="8.0" data-title="Marvel Comics Presents" data-issue="1" data-cover="1988-09">
+        <div class="photo">
+          <img src="images/mcp-1-front.jpg" alt="PSA 8.0 slab of Marvel Comics Presents #1, front" width="502" height="787">
+        </div>
+        <div class="body">
+          <div>
+            <h3>Marvel Comics Presents #1</h3>
+            <p class="grade-line">PSA 8.0</p>
+          </div>
+          <dl class="props">
+            <div><dt>Variant</dt><dd>Wraparound cover, Direct edition</dd></div>
+            <div><dt>Publisher</dt><dd>Marvel</dd></div>
+            <div><dt>Cover date</dt><dd>September 1988</dd></div>
+            <div><dt>Grade</dt><dd>PSA 8.0</dd></div>
+            <div><dt>Label</dt><dd>PSA standard (red)</dd></div>
+            <div><dt>Pages</dt><dd>White</dd></div>
+            <div><dt>Key notes</dt><dd>1st appearance of Sapphire Styx, Khaliakku and Princess Bar. Walter Simonson cover; Claremont/Gerber/Moench/Milgrom stories (Wolverine, Master of Kung Fu, Man-Thing, Silver Surfer).</dd></div>
+            <div><dt>Cert</dt><dd><a href="https://www.psacard.com/cert/140648002" rel="noopener noreferrer" target="_blank">140648002</a></dd></div>
+            <div><dt>Note</dt><dd>In transit, estimated delivery December 10–17, 2026.</dd></div>
+          </dl>
+          <details>
+            <summary>Back of the slab</summary>
+            <div class="back-photo">
+              <img src="images/mcp-1-back.jpg" alt="PSA 8.0 slab of Marvel Comics Presents #1, back" width="502" height="805">
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="card" data-grader="CGC" data-grade="7.5" data-title="Young Love" data-issue="7" data-cover="1950-02">
+        <div class="photo">
+          <img src="images/young-love-7-front.jpg" alt="CGC 7.5 slab of Young Love #7, front" width="761" height="1200">
+        </div>
+        <div class="body">
+          <div>
+            <h3>Young Love #7</h3>
+            <p class="grade-line">CGC 7.5</p>
+          </div>
+          <dl class="props">
+            <div><dt>Publisher</dt><dd>Prize Publications</dd></div>
+            <div><dt>Cover date</dt><dd>February/March 1950</dd></div>
+            <div><dt>Grade</dt><dd>CGC 7.5</dd></div>
+            <div><dt>Label</dt><dd>CGC Universal (blue)</dd></div>
+            <div><dt>Pages</dt><dd>White</dd></div>
+            <div><dt>Key notes</dt><dd>Jack Kirby, Bruno Premiani and Joe Simon art; Barbara Bates photo cover. Golden Age Simon and Kirby romance; 52 pages.</dd></div>
+            <div><dt>Cert</dt><dd><a href="https://www.cgccomics.com/certlookup/0800902010/" rel="noopener noreferrer" target="_blank">0800902010</a></dd></div>
+          </dl>
+        </div>
+      </article>
+    </div>
+
+    <footer>
+      Snapshot as of December 6, 2026. Cert numbers link to the grader’s verification page.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var grid = document.getElementById("cards");
+      var cards = Array.prototype.slice.call(grid.children);
+      var chips = document.querySelectorAll(".chips button");
+      var sortEl = document.getElementById("sort");
+      var showing = document.getElementById("showing");
+      var filter = "all";
+
+      function cmp(a, b) {
+        var sort = sortEl.value;
+        var at = a.getAttribute("data-title");
+        var bt = b.getAttribute("data-title");
+        var title = at < bt ? -1 : at > bt ? 1 : 0;
+        if (sort === "grade") {
+          var g = parseFloat(b.getAttribute("data-grade")) - parseFloat(a.getAttribute("data-grade"));
+          return g !== 0 ? g : title;
+        }
+        if (sort === "title") {
+          if (title !== 0) return title;
+          return String(a.getAttribute("data-issue")).localeCompare(String(b.getAttribute("data-issue")), undefined, { numeric: true });
+        }
+        var c = String(a.getAttribute("data-cover")).localeCompare(String(b.getAttribute("data-cover")));
+        return c !== 0 ? c : title;
+      }
+
+      function apply() {
+        var shown = cards.filter(function (card) {
+          return filter === "all" || card.getAttribute("data-grader") === filter;
+        });
+        shown.sort(cmp);
+        cards.forEach(function (card) {
+          card.hidden = shown.indexOf(card) === -1;
+        });
+        shown.forEach(function (card) {
+          grid.appendChild(card);
+        });
+        showing.textContent = filter === "all" ? "" : ("Showing " + shown.length + " of 7");
+      }
+
+      chips.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          filter = btn.getAttribute("data-filter");
+          chips.forEach(function (other) {
+            other.setAttribute("aria-pressed", other === btn ? "true" : "false");
+          });
+          apply();
+        });
+      });
+
+      sortEl.addEventListener("change", apply);
+    })();
+  </script>
+</body>
+</html>
