@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Original Comic Art, Dec 10, 2026</title>
+  <meta name="description" content="A snapshot of 17 pieces of original comic art (19 pages) in the catalog, as of December 10, 2026.">
+  <style>
+    :root {
+      --bg: #0a0a0b;
+      --elev: #141416;
+      --text: #f2efe8;
+      --muted: #9c9890;
+      --line: rgba(242, 239, 232, 0.12);
+      --gold: #c9a66b;
+      --ink: #16110a;
+      --focus: #e8d5a8;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    body {
+      margin: 0;
+      font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      padding: 2.75rem 1.25rem 5rem;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      margin: 0 0 0.65rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2.4rem, 6vw, 3.75rem);
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+    }
+
+    .date {
+      margin: 0.7rem 0 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .rule {
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), transparent 80%);
+      border: 0;
+      margin: 1.6rem 0 0;
+    }
+
+    .lede {
+      margin: 1.25rem 0 0;
+      color: var(--muted);
+      max-width: 36em;
+    }
+
+    .metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem 3rem;
+      margin: 2rem 0 0;
+    }
+
+    .metric .value {
+      font-variant-numeric: tabular-nums;
+      font-size: 2.05rem;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .metric .label {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 0.25rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem 1.1rem;
+      align-items: center;
+      margin: 2.75rem 0 0.4rem;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem 1rem;
+      margin: 2.4rem 0 0;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+      font-weight: 400;
+      font-size: 1.7rem;
+    }
+
+    #showing {
+      color: var(--muted);
+      font-size: 0.9rem;
+      min-height: 1.3em;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .chips button {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 0.35rem 0.85rem;
+      font: inherit;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .chips button span {
+      color: var(--muted);
+      padding-left: 0.3rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chips button[aria-pressed="true"] {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--ink);
+    }
+
+    .chips button[aria-pressed="true"] span { color: var(--ink); opacity: 0.75; }
+
+    .chips button:focus-visible,
+    select:focus-visible,
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .sort {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .sort select {
+      appearance: none;
+      background: var(--elev);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.4rem 2rem 0.4rem 0.7rem;
+      font: inherit;
+      font-size: 0.88rem;
+      color-scheme: dark;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='%239c9890' d='M1.2 1.2 6 6l4.8-4.8'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 0.65rem center;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.35rem;
+      margin-top: 1.15rem;
+    }
+
+    .card {
+      background: var(--elev);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .photo {
+      background: #000;
+      aspect-ratio: 3 / 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .body {
+      padding: 1.15rem 1.2rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+      font-weight: 400;
+      font-size: 1.45rem;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
+
+    .grade-line {
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.95rem;
+      margin: 0.2rem 0 0;
+    }
+
+    .props {
+      margin: 0;
+    }
+
+    .props div {
+      display: grid;
+      grid-template-columns: 6.4rem minmax(0, 1fr);
+      gap: 0.7rem;
+      padding: 0.5rem 0;
+      border-top: 1px solid var(--line);
+      font-size: 0.9rem;
+    }
+
+    .props dt {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .props dd {
+      margin: 0;
+    }
+
+    a {
+      color: var(--gold);
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
+    a:hover { color: var(--focus); }
+
+    details {
+      border-top: 1px solid var(--line);
+      padding-top: 0.7rem;
+    }
+
+    summary {
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 0.88rem;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+    summary::before { content: "▸ "; color: var(--gold); }
+    details[open] summary::before { content: "▾ "; }
+
+    .back-photo {
+      margin-top: 0.75rem;
+      background: #000;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .back-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 800px) {
+      .cards { grid-template-columns: 1fr; }
+    }
+    </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="nav"><a href="../">&larr; The Slabs</a></p>
+      <p class="eyebrow">Catalog snapshot</p>
+      <h1>Original Comic Art</h1>
+      <p class="date">December 10, 2026</p>
+      <hr class="rule">
+      <p class="lede">A dated snapshot of the original comic art in the catalog.</p>
+      <div class="metrics">
+        <div class="metric">
+          <div class="value">17</div>
+          <div class="label">Entries</div>
+        </div>
+        <div class="metric">
+          <div class="value">19</div>
+          <div class="label">Pages</div>
+        </div>
+        <div class="metric">
+          <div class="value">7</div>
+          <div class="label">Signed</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="section-head">
+      <h2>The art</h2>
+      <div id="showing" aria-live="polite"></div>
+    </div>
+    <div class="toolbar">
+      <div class="chips" role="group" aria-label="Filter by publisher">
+        <button type="button" data-filter="all" aria-pressed="true">All<span>17</span></button>
+        <button type="button" data-filter="Marvel" aria-pressed="false">Marvel<span>6</span></button>
+        <button type="button" data-filter="DC" aria-pressed="false">DC<span>5</span></button>
+        <button type="button" data-filter="DC / Milestone" aria-pressed="false">DC / Milestone<span>1</span></button>
+        <button type="button" data-filter="DC / Vertigo" aria-pressed="false">DC / Vertigo<span>1</span></button>
+        <button type="button" data-filter="Valiant" aria-pressed="false">Valiant<span>1</span></button>
+        <button type="button" data-filter="Image / Extreme" aria-pressed="false">Image / Extreme<span>1</span></button>
+        <button type="button" data-filter="IDW" aria-pressed="false">IDW<span>1</span></button>
+        <button type="button" data-filter="" aria-pressed="false">Unknown<span>1</span></button>
+      </div>
+      <label class="sort">Sort
+        <select id="sort">
+          <option value="catalog" selected>Catalog order</option>
+          <option value="title">Title</option>
+          <option value="date">Publication date</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="cards" id="cards">
+      <article class="card" data-id="1" data-publisher="Marvel" data-title="The Ren &amp; Stimpy Show" data-issue="16" data-date="1994-03">
+        <div class="photo">
+          <img src="images/ren-stimpy-16-p12.jpg" alt="Original art, The Ren &amp; Stimpy Show #16, Story page 12 (line-up page #15)" width="953" height="1271">
+        </div>
+        <div class="body">
+          <div>
+            <h3>The Ren &amp; Stimpy Show #16</h3>
+            <p class="grade-line">Signed by Ken Mitchroney</p>
+          </div>
+          <dl class="props">
+            <div><dt>Page</dt><dd>Story page 12 (line-up page #15)</dd></div>
+            <div><dt>Type</dt><dd>Interior story page, pencils &amp; inks on Marvel art board</dd></div>
+            <div><dt>Publisher</dt><dd>Marvel</dd></div>
+            <div><dt>Published</dt><dd>March 1994</dd></div>
+            <div><dt>Artists</dt><dd>Ken Mitchroney</dd></div>
+            <div><dt>Signed</dt><dd>Ken Mitchroney</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="card" data-id="2" data-publisher="Marvel" data-title="Silver Surfer" data-issue="87" data-date="1993-12">
+        <div class="photo">
+          <img src="images/silver-surfer-87-p14.jpg" alt="Original art, Silver Surfer #87, Story page 14 (line-up page #19)" width="1096" height="1600">
+        </div>
+        <div class="body">
+          <div>
+            <h3>Silver Surfer #87</h3>
+          </div>
+          <dl class="props">
+            <div><dt>Page</dt><dd>Story page 14 (line-up page #19)</dd></div>
+            <div><dt>Type</dt><dd>Interior story page, pencils &amp; inks</dd></div>
+            <div><dt>Publisher</dt><dd>Marvel</dd></div>
+            <div><dt>Published</dt><dd>December 1993</dd></div>
+            <div><dt>Artists</dt><dd>Andy Smith (pencils), Tom Christopher (inks)</dd></div>
+            <div><dt>Signed</dt><dd>No</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="card" data-id="3" data-publisher="IDW" data-title="CSI: Miami: Smoking Gun" data-issue="nn" data-date="2003-10">
+        <div class="photo">
+          <img src="images/csi-miami-smoking-gun-p2.jpg" alt="Original art, CSI: Miami: Smoking Gun, Story page 2, photo" width="1200" height="1600">
+        </div>
+        <div class="body">
+          <div>
+            <h3>CSI: Miami: Smoking Gun</h3>
+          </div>
+          <dl class="props">
+            <div><dt>Page</dt><dd>Story page 2</dd></div>
+            <div><dt>Type</dt><dd>Interior story page, ink over graphite on Bristol board</dd></div>
+            <div><dt>Publisher</dt><dd>IDW</dd></div>
+            <div><dt>Published</dt><dd>October 2003</dd></div>
+            <div><dt>Artists</dt><dd>José Avilés and Ashley Wood</dd></div>
+            <div><dt>Signed</dt><dd>No</dd></div>
+          </dl>
+          <details>
+            <summary>Heritage scan</summary>
+            <div class="back-photo">
+              <img src="images/csi-miami-smoking-gun-p2-ha-scan.jpg" alt="Original art, CSI: Miami: Smoking Gun, Story page 2, scan" width="1140" height="1600">
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="card" data-id="4" data-publisher="DC / Milestone" data-title="Blood Syndicate" data-issue="12" data-date="1994-03">
+        <div class="photo">
+          <img src="images/blood-syndicate-12-p6.jpg" alt="Original art, Blood Syndicate #12, Story page 6" width="1080" height="1512">
+        </div>
+        <div class="body">
+          <div>
+            <h3>Blood Syndicate #12</h3>
+          </div>
+          <dl class="props">
+            <div><dt>Page</dt><dd>Story page 6</dd></div>
+            <div><dt>Type</dt><dd>Interior story page, pencils &amp; inks on Milestone Standard Format board</dd></div>
+            <div><dt>Publisher</dt><dd>DC / Milestone</dd></div>
+            <div><dt>Published</dt><dd>March 1994</dd></div>
+            <div><dt>Artists</dt><dd>ChrisCross (pencils), Robert Quijano (inks)</dd></div>
+            <div><dt>Signed</dt><dd>No</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="card" data-id="5" data-publisher="DC / Vertigo" data-title="The Books of Magic" data-issue="4" data-date="1994-08">
+        <div class="photo">
+          <img src="images/books-of-magic-4-p13.jpg" alt="Original art, The Books of Magic #4, Story page 12 (board PAGE field 13; pencil 15 at top right)" width="1051" height="1600">
+        </div>
+        <div class="body">
+          <div>
+            <h3>The Books of Magic #4</h3>
+          </div>
+          <dl class="props">
+            <div><dt>Page</dt><dd>Story page 12 (board PAGE field 13; pencil 15 at top right)</dd></div>
+            <div><dt>Type</dt><dd>Interior story page, ink and Zipatone over graphite on Bristol board</dd></div>
+            <div><dt>Publisher</dt><dd>DC / Vertigo</dd></div>
+            <div><dt>Published</dt><dd>August 1994</dd></div>
+            <div><dt>Artists</dt><dd>Peter Gross (pencils &amp; inks)</dd></div>
+            <div><dt>Signed</dt><dd>No</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="card" data-id="6" data-publisher="Marvel" data-title="Sleepwalker" data-issue="18" data-date="1992-11">
+        <div class="photo">
+          <img src="images/sleepwalker-18-p7.jpg" alt="Original art, Sleepwalker #18, Story page 7 (line-up number 10 at top right)" width="1030" height="1600">
+        </div>
+        <div class="body">
+          <div>
+            <h3>Sleepwalker #18</h3>
+          </div>
+          <dl class="props">
+            <div><dt>Page</dt><dd>Story page 7 (line-up number 10 at top right)</dd></div>
+            <div><dt>Type</dt><dd>Interior story page, pencils and inks on Marvel art board</dd></div>
+            <div><dt>Publisher</dt><dd>Marvel</dd></div>
+            <div><dt>Published</dt><dd>November 1992</dd></div>
+            <div><dt>Artists</dt><dd>Kelly Krantz (pencils), Rodney Ramos (inks)</dd></div>
+            <div><dt>Signed</dt><dd>No</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="card" data-id="7" data-publisher="Valiant" data-title="Bloodshot" data-issue="35" data-date="1995-09">
+        <div class="photo">
+          <img src="images/bloodshot-35-p13-14.jpg" alt="Original art, Bloodshot #35, Story pages 13 and 14 (two pages, one lot)" width="1600" height="1205">
+        </div>
+        <div class="body">
+          <div>
+            <h3>Bloodshot #35</h3>
+            <p class="grade-line">Signed by Norm Breyfogle</p>
+          </div>
+          <dl class="props">
+            <div><dt>Page</dt><dd>Story pages 13 and 14 (two pages, one lot)</dd></div>
+            <div><dt>Type</dt><dd>Interior story pages, ink over graphite on Valiant Bristol board</dd></div>
+            <div><dt>Publisher</dt><dd>Valiant</dd></div>
+            <div><dt>Published</dt><dd>September 1995</dd></div>
+            <div><dt>Artists</dt><dd>Norm Breyfogle (pencils &amp; inks)</dd></div>
+            <div><dt>Signed</dt><dd>Norm Breyfogle</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="card" data-id="8" data-publisher="Marvel" data-title="Web of Scarlet Spider" data-issue="2" data-date="1995-12">
+        <div class="photo">
+          <img src="images/web-of-scarlet-spider-2-p1.jpg" alt="Original art, Web of Scarlet Spider #2, story page 1 of 2" width="1173" height="1600">
+        </div>
+        <div class="body">
+          <div>
+            <h3>Web of Scarlet Spider #2</h3>
+          </div>
+          <dl class="props">
+            <div><dt>Page</dt><dd>Story pages 1 and 2 (two pages, one lot)</dd></div>
+            <div><dt>Type</dt><dd>Interior story pages, pencils &amp; inks on Marvel bleed-page art board (Virginia Romita stamp)</dd></div>
+            <div><dt>Publisher</dt><dd>Marvel</dd></div>
+            <div><dt>Published</dt><dd>December 1995</dd></div>
+            <div><dt>Artists</dt><dd>Tom Morgan, Randy Emberlin and Hector Collazo (per Heritage)</dd></div>
+            <div><dt>Signed</dt><dd>No</dd></div>
+          </dl>
+          <details>
+            <summary>Story page 2</summary>
+            <div class="back-photo">
+              <img src="images/web-of-scarlet-spider-2-p2.jpg" alt="Original art, Web of Scarlet Spider #2, story page 2 of 2" width="1231" height="1600">
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="card" data-id="9" data-publisher="" data-title="Endlife" data-issue="" data-date="c. 1970s-80s (per Heritage)">
+        <div class="photo">
+          <img src="images/endlife-pg79.jpg" alt="Original art, Endlife, Complete 1-page story (marked page 79 for reduction), photo" width="1115" height="1600">
+        </div>
+        <div class="body">
+          <div>
+            <h3>Endlife</h3>
+            <p class="grade-line">Signed by Ernie Colón (&quot;EC&quot; initials on art)</p>
+          </div>
+          <dl class="props">
+            <div><dt>Page</dt><dd>Complete 1-page story (marked page 79 for reduction)</dd></div>
+            <div><dt>Type</dt><dd>Complete one-page story, original art</dd></div>
+            <div><dt>Publisher</dt><dd>Unknown</dd></div>
+            <div><dt>Published</dt><dd>c. 1970s-80s (per Heritage)</dd></div>
+            <div><dt>Artists</dt><dd>Ernie Colón (per Heritage; signed &quot;EC&quot;)</dd></div>
+            <div><dt>Signed</dt><dd>Ernie Colón (&quot;EC&quot; initials on art)</dd></div>
+          </dl>
+          <details>
+            <summary>Scan</summary>
+            <div class="back-photo">
+              <img src="images/endlife-pg79-scan.jpg" alt="Original art, Endlife, Complete 1-page story (marked page 79 for reduction), scan" width="1080" height="1304">
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="card" data-id="10" data-publisher="DC" data-title="Anarky" data-issue="1" data-date="1999-05">
+        <div class="photo">
+          <img src="images/anarky-1-p7.jpg" alt="Original art, Anarky #1, Story page 7" width="1039" height="1600">
+        </div>
+        <div class="body">
+          <div>
+            <h3>Anarky #1</h3>
+            <p class="grade-line">Signed by Norm Breyfogle (signed bottom, dated &#x27;98)</p>
+          </div>
+          <dl class="props">
+            <div><dt>Page</dt><dd>Story page 7</dd></div>
+            <div><dt>Type</dt><dd>Interior story page, pencils &amp; inks on DC Comics Offset art board</dd></div>
+            <div><dt>Publisher</dt><dd>DC</dd></div>
+            <div><dt>Published</dt><dd>May 1999</dd></div>
+            <div><dt>Artists</dt><dd>Norm Breyfogle (pencils) and Joe Rubinstein (inks) (per Heritage)</dd></div>
+            <div><dt>Signed</dt><dd>Norm Breyfogle (signed bottom, dated &#x27;98)</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="card" data-id="11" data-publisher="Image / Extreme" data-title="Kid Supreme" data-issue="1" data-date="1996 (per Heritage)">
+        <div class="photo">
+          <img src="images/kid-supreme-1-p3.jpg" alt="Original art, Kid Supreme #1, Story page 3" width="1033" height="1600">
+        </div>
+        <div class="body">
+          <div>
+            <h3>Kid Supreme #1</h3>
+          </div>
+          <dl class="props">
+            <div><dt>Page</dt><dd>Story page 3</dd></div>
+            <div><dt>Type</dt><dd>Interior story page</dd></div>
+            <div><dt>Publisher</dt><dd>Image / Extreme</dd></div>
+            <div><dt>Published</dt><dd>1996 (per Heritage)</dd></div>
+            <div><dt>Artists</dt><dd>Dan Fraga (per Heritage)</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="card" data-id="12" data-publisher="Marvel" data-title="Wolverine" data-issue="177 (probable)" data-date="2002-08">
+        <div class="photo">
+          <img src="images/wolverine-sp-p17.jpg" alt="Original art, Wolverine #177 (probable), Story page 17 (board marked &quot;SP&quot;)" width="1050" height="1600">
+        </div>
+        <div class="body">
+          <div>
+            <h3>Wolverine #177 (probable)</h3>
+          </div>
+          <dl class="props">
+            <div><dt>Page</dt><dd>Story page 17 (board marked &quot;SP&quot;)</dd></div>
+            <div><dt>Type</dt><dd>Interior story page</dd></div>
+            <div><dt>Publisher</dt><dd>Marvel</dd></div>
+            <div><dt>Published</dt><dd>August 2002</dd></div>
+            <div><dt>Artists</dt><dd>Dan Fraga (pencils, per Heritage); Larry Stucker credited inks on #177</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="card" data-id="13" data-publisher="DC" data-title="Robotech Defenders" data-issue="2" data-date="1985-04">
+        <div class="photo">
+          <img src="images/robotech-2-p17.jpg" alt="Original art, Robotech Defenders #2, Story page 17 (board line-up number 20)" width="1099" height="1600">
+        </div>
+        <div class="body">
+          <div>
+            <h3>Robotech Defenders #2</h3>
+          </div>
+          <dl class="props">
+            <div><dt>Page</dt><dd>Story page 17 (board line-up number 20)</dd></div>
+            <div><dt>Type</dt><dd>Interior story page</dd></div>
+            <div><dt>Publisher</dt><dd>DC</dd></div>
+            <div><dt>Published</dt><dd>April 1985</dd></div>
+            <div><dt>Artists</dt><dd>Mike Manley (pencils), Dan Zolnerowich (inks) per Heritage; GCD also credits Judith Hunt (pencils) and Murphy Anderson (inks) on the story</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="card" data-id="14" data-publisher="DC" data-title="Faces of Evil: Kobra" data-issue="1" data-date="2009-03">
+        <div class="photo">
+          <img src="images/kobra-1-p15.jpg" alt="Original art, Faces of Evil: Kobra #1, Story page 15" width="1079" height="1600">
+        </div>
+        <div class="body">
+          <div>
+            <h3>Faces of Evil: Kobra #1</h3>
+            <p class="grade-line">Signed by Mark Farmer (top border)</p>
+          </div>
+          <dl class="props">
+            <div><dt>Page</dt><dd>Story page 15</dd></div>
+            <div><dt>Type</dt><dd>Interior story page</dd></div>
+            <div><dt>Publisher</dt><dd>DC</dd></div>
+            <div><dt>Published</dt><dd>March 2009</dd></div>
+            <div><dt>Artists</dt><dd>Julian Lopez (pencils), Mark Farmer (inks)</dd></div>
+            <div><dt>Signed</dt><dd>Mark Farmer (top border)</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="card" data-id="15" data-publisher="DC" data-title="Faces of Evil: Kobra" data-issue="1" data-date="2009-03">
+        <div class="photo">
+          <img src="images/kobra-1-p19.jpg" alt="Original art, Faces of Evil: Kobra #1, Story page 19" width="1081" height="1600">
+        </div>
+        <div class="body">
+          <div>
+            <h3>Faces of Evil: Kobra #1</h3>
+            <p class="grade-line">Signed by Mark Farmer (top border)</p>
+          </div>
+          <dl class="props">
+            <div><dt>Page</dt><dd>Story page 19</dd></div>
+            <div><dt>Type</dt><dd>Interior story page</dd></div>
+            <div><dt>Publisher</dt><dd>DC</dd></div>
+            <div><dt>Published</dt><dd>March 2009</dd></div>
+            <div><dt>Artists</dt><dd>Julian Lopez (pencils), Mark Farmer (inks)</dd></div>
+            <div><dt>Signed</dt><dd>Mark Farmer (top border)</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="card" data-id="16" data-publisher="Marvel" data-title="Web of Spider-Man" data-issue="23" data-date="1987">
+        <div class="photo">
+          <img src="images/web-of-spider-man-23-p3.jpg" alt="Original art, Web of Spider-Man #23, Story page 3" width="517" height="888">
+        </div>
+        <div class="body">
+          <div>
+            <h3>Web of Spider-Man #23</h3>
+          </div>
+          <dl class="props">
+            <div><dt>Page</dt><dd>Story page 3</dd></div>
+            <div><dt>Type</dt><dd>Interior story page</dd></div>
+            <div><dt>Publisher</dt><dd>Marvel</dd></div>
+            <div><dt>Published</dt><dd>1987</dd></div>
+            <div><dt>Artists</dt><dd>Jim Fern (pencils), Vince Colletta (inks) per Heritage</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="card" data-id="17" data-publisher="DC" data-title="The Batman Strikes!" data-issue="4" data-date="2005-02">
+        <div class="photo">
+          <img src="images/batman-strikes-4-p3.jpg" alt="Original art, The Batman Strikes! #4, Story page 3" width="1116" height="1600">
+        </div>
+        <div class="body">
+          <div>
+            <h3>The Batman Strikes! #4</h3>
+            <p class="grade-line">Signed by Terry Beatty, bottom right</p>
+          </div>
+          <dl class="props">
+            <div><dt>Page</dt><dd>Story page 3</dd></div>
+            <div><dt>Type</dt><dd>Interior story page</dd></div>
+            <div><dt>Publisher</dt><dd>DC</dd></div>
+            <div><dt>Published</dt><dd>February 2005</dd></div>
+            <div><dt>Artists</dt><dd>Christopher Jones (pencils), Terry Beatty (inks)</dd></div>
+            <div><dt>Signed</dt><dd>Terry Beatty, bottom right</dd></div>
+          </dl>
+        </div>
+      </article>
+    </div>
+
+    <footer>
+      Snapshot as of December 10, 2026. <a href="../">Back to The Slabs</a>.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var grid = document.getElementById("cards");
+      var cards = Array.prototype.slice.call(grid.children);
+      var chips = document.querySelectorAll(".chips button");
+      var sortEl = document.getElementById("sort");
+      var showing = document.getElementById("showing");
+      var filter = "all";
+      var total = 17;
+
+      function num(card, attr) {
+        return parseInt(card.getAttribute(attr), 10);
+      }
+
+      function cmp(a, b) {
+        var sort = sortEl.value;
+        var byId = num(a, "data-id") - num(b, "data-id");
+        if (sort === "title") {
+          var t = a.getAttribute("data-title").localeCompare(b.getAttribute("data-title"));
+          if (t !== 0) return t;
+          var i = String(a.getAttribute("data-issue")).localeCompare(String(b.getAttribute("data-issue")), undefined, { numeric: true });
+          return i !== 0 ? i : byId;
+        }
+        if (sort === "date") {
+          var d = String(a.getAttribute("data-date")).localeCompare(String(b.getAttribute("data-date")), undefined, { numeric: true });
+          return d !== 0 ? d : byId;
+        }
+        return byId;
+      }
+
+      function apply() {
+        var shown = cards.filter(function (card) {
+          return filter === "all" || card.getAttribute("data-publisher") === filter;
+        });
+        shown.sort(cmp);
+        cards.forEach(function (card) {
+          card.hidden = shown.indexOf(card) === -1;
+        });
+        shown.forEach(function (card) {
+          grid.appendChild(card);
+        });
+        showing.textContent = filter === "all" ? "" : ("Showing " + shown.length + " of " + total);
+      }
+
+      chips.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          filter = btn.getAttribute("data-filter");
+          chips.forEach(function (other) {
+            other.setAttribute("aria-pressed", other === btn ? "true" : "false");
+          });
+          apply();
+        });
+      });
+
+      sortEl.addEventListener("change", apply);
+    })();
+  </script>
+</body>
+</html>
