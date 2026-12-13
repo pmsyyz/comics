@@ -156,6 +156,7 @@
     .chips button[aria-pressed="true"] span { color: var(--ink); opacity: 0.75; }
 
     .chips button:focus-visible,
+    .sort button:focus-visible,
     select:focus-visible,
     a:focus-visible,
     summary:focus-visible {
@@ -184,6 +185,23 @@
       background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='%239c9890' d='M1.2 1.2 6 6l4.8-4.8'/></svg>");
       background-repeat: no-repeat;
       background-position: right 0.65rem center;
+    }
+
+    .sort button {
+      appearance: none;
+      background: var(--elev);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.4rem 0.7rem;
+      font: inherit;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .sort button[aria-pressed="true"] {
+      border-color: var(--gold);
+      color: var(--gold);
     }
 
     .cards {
@@ -355,13 +373,16 @@
         <button type="button" data-filter="IDW" aria-pressed="false">IDW<span>1</span></button>
         <button type="button" data-filter="" aria-pressed="false">Unknown<span>1</span></button>
       </div>
-      <label class="sort">Sort
-        <select id="sort">
-          <option value="catalog" selected>Catalog order</option>
-          <option value="title">Title</option>
-          <option value="date">Publication date</option>
-        </select>
-      </label>
+      <div class="sort">
+        <label for="sort">Sort
+          <select id="sort">
+            <option value="catalog" selected>Catalog order</option>
+            <option value="title">Title</option>
+            <option value="date">Publication date</option>
+          </select>
+        </label>
+        <button type="button" id="sort-dir" aria-pressed="false">Catalog order</button>
+      </div>
     </div>
 
     <div class="cards" id="cards">
@@ -709,15 +730,17 @@
       var cards = Array.prototype.slice.call(grid.children);
       var chips = document.querySelectorAll(".chips button");
       var sortEl = document.getElementById("sort");
+      var dirBtn = document.getElementById("sort-dir");
       var showing = document.getElementById("showing");
       var filter = "all";
       var total = 17;
+      var reversed = false;
 
       function num(card, attr) {
         return parseInt(card.getAttribute(attr), 10);
       }
 
-      function cmp(a, b) {
+      function natural(a, b) {
         var sort = sortEl.value;
         var byId = num(a, "data-id") - num(b, "data-id");
         if (sort === "title") {
@@ -731,6 +754,24 @@
           return d !== 0 ? d : byId;
         }
         return byId;
+      }
+
+      function cmp(a, b) {
+        var result = natural(a, b);
+        return reversed ? -result : result;
+      }
+
+      function dirText() {
+        var sort = sortEl.value;
+        if (sort === "title") return reversed ? "Z to A" : "A to Z";
+        if (sort === "date") return reversed ? "Newest first" : "Oldest first";
+        return reversed ? "Reverse catalog" : "Catalog order";
+      }
+
+      function syncDir() {
+        dirBtn.textContent = dirText();
+        dirBtn.setAttribute("aria-pressed", reversed ? "true" : "false");
+        dirBtn.setAttribute("aria-label", "Sort direction: " + dirText());
       }
 
       function apply() {
@@ -757,7 +798,19 @@
         });
       });
 
-      sortEl.addEventListener("change", apply);
+      sortEl.addEventListener("change", function () {
+        reversed = false;
+        syncDir();
+        apply();
+      });
+
+      dirBtn.addEventListener("click", function () {
+        reversed = !reversed;
+        syncDir();
+        apply();
+      });
+
+      syncDir();
     })();
   </script>
 </body>

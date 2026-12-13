@@ -101,22 +101,6 @@
       margin: 2.75rem 0 0.4rem;
     }
 
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 0.5rem 1rem;
-      margin: 2.4rem 0 0;
-    }
-
-    .section-head h2 {
-      margin: 0;
-      font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
-      font-weight: 400;
-      font-size: 1.7rem;
-    }
-
     #showing {
       color: var(--muted);
       font-size: 0.9rem;
@@ -156,6 +140,7 @@
     .chips button[aria-pressed="true"] span { color: var(--ink); opacity: 0.75; }
 
     .chips button:focus-visible,
+    .sort button:focus-visible,
     select:focus-visible,
     a:focus-visible,
     summary:focus-visible {
@@ -184,6 +169,23 @@
       background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='%239c9890' d='M1.2 1.2 6 6l4.8-4.8'/></svg>");
       background-repeat: no-repeat;
       background-position: right 0.65rem center;
+    }
+
+    .sort button {
+      appearance: none;
+      background: var(--elev);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.4rem 0.7rem;
+      font: inherit;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .sort button[aria-pressed="true"] {
+      border-color: var(--gold);
+      color: var(--gold);
     }
 
     .cards {
@@ -316,6 +318,7 @@
 <body>
   <div class="wrap">
     <header>
+      <p class="nav"><a href="art/">Original Comic Art &rarr;</a></p>
       <p class="eyebrow">Catalog snapshot</p>
       <h1>The Slabs</h1>
       <p class="date">December 12, 2026</p>
@@ -341,10 +344,6 @@
       </div>
     </header>
 
-    <div class="section-head">
-      <h2>The slabs</h2>
-      <div id="showing" aria-live="polite"></div>
-    </div>
     <div class="toolbar">
       <div class="chips" role="group" aria-label="Filter by grader">
         <button type="button" data-filter="all" aria-pressed="true">All<span>31</span></button>
@@ -352,13 +351,17 @@
         <button type="button" data-filter="CBCS" aria-pressed="false">CBCS<span>5</span></button>
         <button type="button" data-filter="PSA" aria-pressed="false">PSA<span>1</span></button>
       </div>
-      <label class="sort">Sort
-        <select id="sort">
-          <option value="grade" selected>Grade</option>
-          <option value="title">Title</option>
-          <option value="cover">Cover date</option>
-        </select>
-      </label>
+      <div id="showing" aria-live="polite"></div>
+      <div class="sort">
+        <label for="sort">Sort
+          <select id="sort">
+            <option value="grade" selected>Grade</option>
+            <option value="title">Title</option>
+            <option value="cover">Cover date</option>
+          </select>
+        </label>
+        <button type="button" id="sort-dir" aria-pressed="false">High to low</button>
+      </div>
     </div>
 
     <div class="cards" id="cards">
@@ -1012,10 +1015,12 @@
       var cards = Array.prototype.slice.call(grid.children);
       var chips = document.querySelectorAll(".chips button");
       var sortEl = document.getElementById("sort");
+      var dirBtn = document.getElementById("sort-dir");
       var showing = document.getElementById("showing");
       var filter = "all";
+      var reversed = false;
 
-      function cmp(a, b) {
+      function natural(a, b) {
         var sort = sortEl.value;
         var at = a.getAttribute("data-title");
         var bt = b.getAttribute("data-title");
@@ -1030,6 +1035,24 @@
         }
         var c = String(a.getAttribute("data-cover")).localeCompare(String(b.getAttribute("data-cover")));
         return c !== 0 ? c : title;
+      }
+
+      function cmp(a, b) {
+        var result = natural(a, b);
+        return reversed ? -result : result;
+      }
+
+      function dirText() {
+        var sort = sortEl.value;
+        if (sort === "grade") return reversed ? "Low to high" : "High to low";
+        if (sort === "title") return reversed ? "Z to A" : "A to Z";
+        return reversed ? "Newest first" : "Oldest first";
+      }
+
+      function syncDir() {
+        dirBtn.textContent = dirText();
+        dirBtn.setAttribute("aria-pressed", reversed ? "true" : "false");
+        dirBtn.setAttribute("aria-label", "Sort direction: " + dirText());
       }
 
       function apply() {
@@ -1056,7 +1079,19 @@
         });
       });
 
-      sortEl.addEventListener("change", apply);
+      sortEl.addEventListener("change", function () {
+        reversed = false;
+        syncDir();
+        apply();
+      });
+
+      dirBtn.addEventListener("click", function () {
+        reversed = !reversed;
+        syncDir();
+        apply();
+      });
+
+      syncDir();
     })();
   </script>
 </body>
