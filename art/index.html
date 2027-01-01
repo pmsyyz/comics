@@ -235,6 +235,33 @@
       object-fit: contain;
     }
 
+    .photo.pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      aspect-ratio: auto;
+      gap: 1px;
+      align-items: stretch;
+    }
+
+    .photo.pair figure {
+      margin: 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .photo.pair img {
+      height: auto;
+      aspect-ratio: 3 / 4;
+    }
+
+    .photo.pair figcaption {
+      padding: 0.4rem 0.5rem 0.5rem;
+      color: var(--muted);
+      font-size: 0.75rem;
+      text-align: center;
+    }
+
     .body {
       padding: 1.15rem 1.2rem 1.35rem;
       display: flex;
@@ -327,6 +354,7 @@
 
     @media (max-width: 800px) {
       .cards { grid-template-columns: 1fr; }
+      .photo.pair { grid-template-columns: 1fr; }
     }
   
     .card[hidden] { display: none; }
@@ -414,7 +442,7 @@
         <button type="button" data-filter="Valiant" aria-pressed="false">Valiant<span>1</span></button>
         <button type="button" data-filter="Image / Extreme" aria-pressed="false">Image / Extreme<span>1</span></button>
         <button type="button" data-filter="IDW" aria-pressed="false">IDW<span>1</span></button>
-        <button type="button" data-filter="" aria-pressed="false">Unknown<span>1</span></button>
+        <button type="button" data-filter="Phil Seuling (Comic Art Convention)" aria-pressed="false">Phil Seuling<span>1</span></button>
       </div>
       <div class="sort">
         <label for="sort">Sort
@@ -589,9 +617,16 @@
         </div>
       </article>
 
-      <article class="card" id="penciler-ernie-colon" data-penciler="ernie-colon" data-id="9" data-publisher="" data-title="Endlife" data-issue="" data-date="c. 1970s-80s (per Heritage)">
-        <div class="photo">
-          <img src="images/endlife-pg79-scan.jpg" alt="Original art, Endlife, Complete 1-page story (marked page 79 for reduction)" width="1262" height="1600">
+      <article class="card" id="penciler-ernie-colon" data-penciler="ernie-colon" data-id="9" data-publisher="Phil Seuling (Comic Art Convention)" data-title="Endlife" data-issue="" data-date="1972-07">
+        <div class="photo pair">
+          <figure>
+            <img src="images/endlife-pg79-scan.jpg" alt="Original art, Endlife, Complete 1-page story (marked page 79 for reduction)" width="1262" height="1600">
+            <figcaption>Original board</figcaption>
+          </figure>
+          <figure>
+            <img src="images/endlife-published-p79.jpg" alt="Published page, Endlife, page 79 of the 1972 Comic Art Convention Program Book" width="1018" height="1600">
+            <figcaption>Published page 79</figcaption>
+          </figure>
         </div>
         <div class="body">
           <div>
@@ -599,10 +634,11 @@
             <p class="grade-line">Signed by Ernie Colón (&quot;EC&quot; initials on art)</p>
           </div>
           <dl class="props">
-            <div><dt>Page</dt><dd>Complete 1-page story (marked page 79 for reduction)</dd></div>
-            <div><dt>Type</dt><dd>Complete one-page story, original art</dd></div>
-            <div><dt>Publisher</dt><dd>Unknown</dd></div>
-            <div><dt>Published</dt><dd>c. 1970s-80s (per Heritage)</dd></div>
+            <div><dt>Page</dt><dd>Page 79, 1972 Comic Art Convention Program Book</dd></div>
+            <div><dt>Type</dt><dd>Complete one-page story, original art. Set in 1999 and starring Senator Bennet Holbrook.</dd></div>
+            <div><dt>Publisher</dt><dd>Phil Seuling (Comic Art Convention)</dd></div>
+            <div><dt>Published</dt><dd>July 1972. Printed in the digest-size program for Phil Seuling&apos;s New York Comic Art Convention (July 1–5, 1972), which has a Jose Gonzalez Vampirella cover. <a href="https://archive.org/details/magazine-comic-art-convention-8" rel="noopener noreferrer" target="_blank">Scan</a></dd></div>
+            <div><dt>Board</dt><dd>Marked &quot;79&quot; and &quot;R 55%&quot;: the printer&apos;s page number and the instruction to reduce the art to 55% for the digest page.</dd></div>
             <div><dt>Artists</dt><dd>Ernie Colón (per Heritage; signed EC)</dd></div>
             <div><dt>Signed</dt><dd>Ernie Colón (&quot;EC&quot; initials on art)</dd></div>
           </dl>
