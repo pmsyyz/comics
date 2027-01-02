@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Original Comic Art, Dec 10, 2026</title>
-  <meta name="description" content="A snapshot of 17 pieces of original comic art (19 pages) in the catalog, as of December 10, 2026.">
+  <meta name="description" content="A snapshot of 18 pieces of original comic art (20 pages) in the catalog, as of December 10, 2026.">
   <style>
     :root {
       --bg: #0a0a0b;
@@ -235,6 +235,24 @@
       object-fit: contain;
     }
 
+    .photo a,
+    .photo.pair a,
+    .back-photo a {
+      display: block;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .photo > a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+    }
+
+    .photo.pair a { width: 100%; }
+
     .photo.pair {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -397,6 +415,7 @@
         <span class="pencilers-label">Pencilers</span>
         <a href="#penciler-jose-aviles">José Avilés</a>
         <a href="#penciler-norm-breyfogle">Norm Breyfogle<span>2</span></a>
+        <a href="#penciler-giuseppe-camuncoli">Giuseppe Camuncoli</a>
         <a href="#penciler-chriscross">ChrisCross</a>
         <a href="#penciler-ernie-colon">Ernie Colón</a>
         <a href="#penciler-jim-fern">Jim Fern</a>
@@ -414,11 +433,11 @@
       <p class="lede">A dated snapshot of the original comic art in the catalog.</p>
       <div class="metrics">
         <div class="metric">
-          <div class="value">17</div>
+          <div class="value">18</div>
           <div class="label">Entries</div>
         </div>
         <div class="metric">
-          <div class="value">19</div>
+          <div class="value">20</div>
           <div class="label">Pages</div>
         </div>
         <div class="metric">
@@ -434,8 +453,8 @@
     </div>
     <div class="toolbar">
       <div class="chips" role="group" aria-label="Filter by publisher">
-        <button type="button" data-filter="all" aria-pressed="true">All<span>17</span></button>
-        <button type="button" data-filter="Marvel" aria-pressed="false">Marvel<span>6</span></button>
+        <button type="button" data-filter="all" aria-pressed="true">All<span>18</span></button>
+        <button type="button" data-filter="Marvel" aria-pressed="false">Marvel<span>7</span></button>
         <button type="button" data-filter="DC" aria-pressed="false">DC<span>5</span></button>
         <button type="button" data-filter="DC / Milestone" aria-pressed="false">DC / Milestone<span>1</span></button>
         <button type="button" data-filter="DC / Vertigo" aria-pressed="false">DC / Vertigo<span>1</span></button>
@@ -459,7 +478,7 @@
     <div class="cards" id="cards">
       <article class="card" id="penciler-ken-mitchroney" data-penciler="ken-mitchroney" data-id="1" data-publisher="Marvel" data-title="The Ren &amp; Stimpy Show" data-issue="16" data-date="1994-03">
         <div class="photo">
-          <img src="images/ren-stimpy-16-p12.jpg" alt="Original art, The Ren &amp; Stimpy Show #16, Story page 12 (line-up page #15)" width="1051" height="1600">
+          <a href="images/ren-stimpy-16-p12.jpg"><img src="images/ren-stimpy-16-p12.jpg" alt="Original art, The Ren &amp; Stimpy Show #16, Story page 12 (line-up page #15)" width="1051" height="1600"></a>
         </div>
         <div class="body">
           <div>
@@ -479,7 +498,7 @@
 
       <article class="card" id="penciler-andy-smith" data-penciler="andy-smith" data-id="2" data-publisher="Marvel" data-title="Silver Surfer" data-issue="87" data-date="1993-12">
         <div class="photo">
-          <img src="images/silver-surfer-87-p14.jpg" alt="Original art, Silver Surfer #87, Story page 14 (line-up page #19)" width="1096" height="1600">
+          <a href="images/silver-surfer-87-p14.jpg"><img src="images/silver-surfer-87-p14.jpg" alt="Original art, Silver Surfer #87, Story page 14 (line-up page #19)" width="1096" height="1600"></a>
         </div>
         <div class="body">
           <div>
@@ -498,7 +517,7 @@
 
       <article class="card" id="penciler-jose-aviles" data-penciler="jose-aviles" data-id="3" data-publisher="IDW" data-title="CSI: Miami: Smoking Gun" data-issue="nn" data-date="2003-10">
         <div class="photo">
-          <img src="images/csi-miami-smoking-gun-p2-ha-scan.jpg" alt="Original art, CSI: Miami: Smoking Gun, Story page 2" width="1135" height="1600">
+          <a href="images/csi-miami-smoking-gun-p2-ha-scan.jpg"><img src="images/csi-miami-smoking-gun-p2-ha-scan.jpg" alt="Original art, CSI: Miami: Smoking Gun, Story page 2" width="1135" height="1600"></a>
         </div>
         <div class="body">
           <div>
@@ -517,7 +536,7 @@
 
       <article class="card" id="penciler-chriscross" data-penciler="chriscross" data-id="4" data-publisher="DC / Milestone" data-title="Blood Syndicate" data-issue="12" data-date="1994-03">
         <div class="photo">
-          <img src="images/blood-syndicate-12-p6.jpg" alt="Original art, Blood Syndicate #12, Story page 6" width="1080" height="1512">
+          <a href="images/blood-syndicate-12-p6.jpg"><img src="images/blood-syndicate-12-p6.jpg" alt="Original art, Blood Syndicate #12, Story page 6" width="1080" height="1512"></a>
         </div>
         <div class="body">
           <div>
@@ -536,7 +555,7 @@
 
       <article class="card" id="penciler-peter-gross" data-penciler="peter-gross" data-id="5" data-publisher="DC / Vertigo" data-title="The Books of Magic" data-issue="4" data-date="1994-08">
         <div class="photo">
-          <img src="images/books-of-magic-4-p13.jpg" alt="Original art, The Books of Magic #4, Story page 12 (board PAGE field 13; pencil 15 at top right)" width="1037" height="1600">
+          <a href="images/books-of-magic-4-p13.jpg"><img src="images/books-of-magic-4-p13.jpg" alt="Original art, The Books of Magic #4, Story page 12 (board PAGE field 13; pencil 15 at top right)" width="1037" height="1600"></a>
         </div>
         <div class="body">
           <div>
@@ -555,7 +574,7 @@
 
       <article class="card" id="penciler-kelly-krantz" data-penciler="kelly-krantz" data-id="6" data-publisher="Marvel" data-title="Sleepwalker" data-issue="18" data-date="1992-11">
         <div class="photo">
-          <img src="images/sleepwalker-18-p7.jpg" alt="Original art, Sleepwalker #18, Story page 7 (line-up number 10 at top right)" width="1043" height="1600">
+          <a href="images/sleepwalker-18-p7.jpg"><img src="images/sleepwalker-18-p7.jpg" alt="Original art, Sleepwalker #18, Story page 7 (line-up number 10 at top right)" width="1043" height="1600"></a>
         </div>
         <div class="body">
           <div>
@@ -574,7 +593,7 @@
 
       <article class="card" id="penciler-norm-breyfogle" data-penciler="norm-breyfogle" data-id="7" data-publisher="Valiant" data-title="Bloodshot" data-issue="35" data-date="1995-09">
         <div class="photo">
-          <img src="images/bloodshot-35-p13-14.jpg" alt="Original art, Bloodshot #35, Story pages 13 and 14 (two pages, one lot)" width="1600" height="1174">
+          <a href="images/bloodshot-35-p13-14.jpg"><img src="images/bloodshot-35-p13-14.jpg" alt="Original art, Bloodshot #35, Story pages 13 and 14 (two pages, one lot)" width="1600" height="1174"></a>
         </div>
         <div class="body">
           <div>
@@ -594,7 +613,7 @@
 
       <article class="card" id="penciler-tom-morgan" data-penciler="tom-morgan" data-id="8" data-publisher="Marvel" data-title="Web of Scarlet Spider" data-issue="2" data-date="1995-12">
         <div class="photo">
-          <img src="images/web-of-scarlet-spider-2-p1.jpg" alt="Original art, Web of Scarlet Spider #2, story page 1 of 2" width="1173" height="1600">
+          <a href="images/web-of-scarlet-spider-2-p1.jpg"><img src="images/web-of-scarlet-spider-2-p1.jpg" alt="Original art, Web of Scarlet Spider #2, story page 1 of 2" width="1173" height="1600"></a>
         </div>
         <div class="body">
           <div>
@@ -611,7 +630,7 @@
           <details>
             <summary>Story page 2</summary>
             <div class="back-photo">
-              <img src="images/web-of-scarlet-spider-2-p2.jpg" alt="Original art, Web of Scarlet Spider #2, story page 2 of 2" width="1231" height="1600">
+              <a href="images/web-of-scarlet-spider-2-p2.jpg"><img src="images/web-of-scarlet-spider-2-p2.jpg" alt="Original art, Web of Scarlet Spider #2, story page 2 of 2" width="1231" height="1600"></a>
             </div>
           </details>
         </div>
@@ -620,11 +639,11 @@
       <article class="card" id="penciler-ernie-colon" data-penciler="ernie-colon" data-id="9" data-publisher="Phil Seuling (Comic Art Convention)" data-title="Endlife" data-issue="" data-date="1972-07">
         <div class="photo pair">
           <figure>
-            <img src="images/endlife-pg79-scan.jpg" alt="Original art, Endlife, Complete 1-page story (marked page 79 for reduction)" width="1262" height="1600">
+            <a href="images/endlife-pg79-scan.jpg"><img src="images/endlife-pg79-scan.jpg" alt="Original art, Endlife, Complete 1-page story (marked page 79 for reduction)" width="1262" height="1600"></a>
             <figcaption>Original board</figcaption>
           </figure>
           <figure>
-            <img src="images/endlife-published-p79.jpg" alt="Published page, Endlife, page 79 of the 1972 Comic Art Convention Program Book" width="1018" height="1600">
+            <a href="images/endlife-published-p79.jpg"><img src="images/endlife-published-p79.jpg" alt="Published page, Endlife, page 79 of the 1972 Comic Art Convention Program Book" width="1018" height="1600"></a>
             <figcaption>Published page 79</figcaption>
           </figure>
         </div>
@@ -647,7 +666,7 @@
 
       <article class="card" data-penciler="norm-breyfogle" data-id="10" data-publisher="DC" data-title="Anarky" data-issue="1" data-date="1999-05">
         <div class="photo">
-          <img src="images/anarky-1-p7.jpg" alt="Original art, Anarky #1, Story page 7" width="1039" height="1600">
+          <a href="images/anarky-1-p7.jpg"><img src="images/anarky-1-p7.jpg" alt="Original art, Anarky #1, Story page 7" width="1039" height="1600"></a>
         </div>
         <div class="body">
           <div>
@@ -667,7 +686,7 @@
 
       <article class="card" id="penciler-dan-fraga" data-penciler="dan-fraga" data-id="11" data-publisher="Image / Extreme" data-title="Kid Supreme" data-issue="1" data-date="1996 (per Heritage)">
         <div class="photo">
-          <img src="images/kid-supreme-1-p3.jpg" alt="Original art, Kid Supreme #1, Story page 3" width="1033" height="1600">
+          <a href="images/kid-supreme-1-p3.jpg"><img src="images/kid-supreme-1-p3.jpg" alt="Original art, Kid Supreme #1, Story page 3" width="1033" height="1600"></a>
         </div>
         <div class="body">
           <div>
@@ -685,7 +704,7 @@
 
       <article class="card" data-penciler="dan-fraga" data-id="12" data-publisher="Marvel" data-title="Wolverine" data-issue="177 (probable)" data-date="2002-08">
         <div class="photo">
-          <img src="images/wolverine-sp-p17.jpg" alt="Original art, Wolverine #177 (probable), Story page 17 (board marked &quot;SP&quot;)" width="1050" height="1600">
+          <a href="images/wolverine-sp-p17.jpg"><img src="images/wolverine-sp-p17.jpg" alt="Original art, Wolverine #177 (probable), Story page 17 (board marked &quot;SP&quot;)" width="1050" height="1600"></a>
         </div>
         <div class="body">
           <div>
@@ -703,7 +722,7 @@
 
       <article class="card" id="penciler-mike-manley" data-penciler="mike-manley" data-id="13" data-publisher="DC" data-title="Robotech Defenders" data-issue="2" data-date="1985-04">
         <div class="photo">
-          <img src="images/robotech-2-p17.jpg" alt="Original art, Robotech Defenders #2, Story page 17 (board line-up number 20)" width="1099" height="1600">
+          <a href="images/robotech-2-p17.jpg"><img src="images/robotech-2-p17.jpg" alt="Original art, Robotech Defenders #2, Story page 17 (board line-up number 20)" width="1099" height="1600"></a>
         </div>
         <div class="body">
           <div>
@@ -721,7 +740,7 @@
 
       <article class="card" id="penciler-julian-lopez" data-penciler="julian-lopez" data-id="14" data-publisher="DC" data-title="Faces of Evil: Kobra" data-issue="1" data-date="2009-03">
         <div class="photo">
-          <img src="images/kobra-1-p15.jpg" alt="Original art, Faces of Evil: Kobra #1, Story page 15" width="1079" height="1600">
+          <a href="images/kobra-1-p15.jpg"><img src="images/kobra-1-p15.jpg" alt="Original art, Faces of Evil: Kobra #1, Story page 15" width="1079" height="1600"></a>
         </div>
         <div class="body">
           <div>
@@ -741,7 +760,7 @@
 
       <article class="card" data-penciler="julian-lopez" data-id="15" data-publisher="DC" data-title="Faces of Evil: Kobra" data-issue="1" data-date="2009-03">
         <div class="photo">
-          <img src="images/kobra-1-p19.jpg" alt="Original art, Faces of Evil: Kobra #1, Story page 19" width="1081" height="1600">
+          <a href="images/kobra-1-p19.jpg"><img src="images/kobra-1-p19.jpg" alt="Original art, Faces of Evil: Kobra #1, Story page 19" width="1081" height="1600"></a>
         </div>
         <div class="body">
           <div>
@@ -761,7 +780,7 @@
 
       <article class="card" id="penciler-jim-fern" data-penciler="jim-fern" data-id="16" data-publisher="Marvel" data-title="Web of Spider-Man" data-issue="23" data-date="1987">
         <div class="photo">
-          <img src="images/web-of-spider-man-23-p3.jpg" alt="Original art, Web of Spider-Man #23, Story page 3" width="1051" height="1600">
+          <a href="images/web-of-spider-man-23-p3.jpg"><img src="images/web-of-spider-man-23-p3.jpg" alt="Original art, Web of Spider-Man #23, Story page 3" width="1051" height="1600"></a>
         </div>
         <div class="body">
           <div>
@@ -779,7 +798,7 @@
 
       <article class="card" id="penciler-christopher-jones" data-penciler="christopher-jones" data-id="17" data-publisher="DC" data-title="The Batman Strikes!" data-issue="4" data-date="2005-02">
         <div class="photo">
-          <img src="images/batman-strikes-4-p3.jpg" alt="Original art, The Batman Strikes! #4, Story page 3" width="1116" height="1600">
+          <a href="images/batman-strikes-4-p3.jpg"><img src="images/batman-strikes-4-p3.jpg" alt="Original art, The Batman Strikes! #4, Story page 3" width="1116" height="1600"></a>
         </div>
         <div class="body">
           <div>
@@ -793,6 +812,27 @@
             <div><dt>Published</dt><dd>February 2005</dd></div>
             <div><dt>Artists</dt><dd>Christopher Jones (pencils), Terry Beatty (inks)</dd></div>
             <div><dt>Signed</dt><dd>Terry Beatty, bottom right</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="card" id="penciler-giuseppe-camuncoli" data-penciler="giuseppe-camuncoli" data-id="18" data-publisher="Marvel" data-title="The Amazing Spider-Man" data-issue="696" data-date="2012">
+        <div class="photo">
+          <a href="images/amazing-spider-man-696-p6-front.jpg">
+            <img src="images/amazing-spider-man-696-p6.jpg" alt="Original art, The Amazing Spider-Man #696, Story page 6" width="1048" height="1600">
+          </a>
+        </div>
+        <div class="body">
+          <div>
+            <h3>The Amazing Spider-Man #696</h3>
+          </div>
+          <dl class="props">
+            <div><dt>Page</dt><dd>Story page 6</dd></div>
+            <div><dt>Type</dt><dd>From &quot;Danger Zone.&quot; Max Modell&apos;s quiet workday at Horizon Labs is interrupted by an email from the Hobgoblin revealing he has kidnapped Peter Parker and will hold him until Pete or Max reveals where Spider-Man is. Ink over graphite on Bristol board, image area 10.75&quot; x 15.75&quot;.</dd></div>
+            <div><dt>Publisher</dt><dd>Marvel</dd></div>
+            <div><dt>Published</dt><dd>2012</dd></div>
+            <div><dt>Artists</dt><dd>Giuseppe Camuncoli (pencils), Dan Green (inks)</dd></div>
+            <div><dt>Signed</dt><dd>No</dd></div>
           </dl>
         </div>
       </article>
@@ -812,7 +852,7 @@
       var dirBtn = document.getElementById("sort-dir");
       var showing = document.getElementById("showing");
       var filter = "all";
-      var total = 17;
+      var total = 18;
       var reversed = false;
 
       function num(card, attr) {
